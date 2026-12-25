@@ -55,7 +55,7 @@ int main(int argc, char *argv[])
     size_t bytes = frames_read * AUDIO_CHANNELS * sizeof(int16_t);
     if (pa_simple_write(stream, buffer, bytes, &pa_err) < 0)
     {
-      fprintf(stderr, "pa_simple_write failed.\n");
+      fprintf(stderr, "pa_simple_write failed: %s\n", pa_strerror(pa_err));
       break;
     }
   }

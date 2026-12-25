@@ -1,6 +1,7 @@
 #define MINIAUDIO_IMPLEMENTATION
 #define MA_NO_DEVICE_IO
 #define MA_NO_ENGINE
+#define MA_NO_THREADING
 
 #include "miniaudio.h"
 #include "decoder.h"
@@ -23,7 +24,7 @@ AudioDecoder *decoder_open(const char *file_path)
   ma_decoder_config config = ma_decoder_config_init(ma_format_s16, AUDIO_CHANNELS, AUDIO_SAMPLE_RATE);
   if (ma_decoder_init_file(file_path, &config, &dec -> inner) != MA_SUCCESS)
   {
-    fprintf(stderr, "failed to open %s using ma_decoder_init_file", file_path);
+    fprintf(stderr, "failed to open %s using ma_decoder_init_file\n", file_path);
     free(dec);
     return NULL;
   }
